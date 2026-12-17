@@ -1,0 +1,7 @@
+This is a copy of an open-source game, changed for this website on 2026-12-17.
+Original: https://github.com/ffalt/mah
+
+Changes:
+- Runs from this site instead of the author's
+- Left out one unlicensed image used only for importing Kyodai tile sets
+- Added ../storage-shim.js so this game's saved data is kept apart from the other games on the site

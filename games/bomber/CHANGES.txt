@@ -1,0 +1,8 @@
+This is a copy of an open-source game, changed for this website on 2026-12-17.
+Original: https://github.com/MattSkala/html5-bombergirl
+
+Changes:
+- CreateJS libraries are served from this site
+- Replaced the remote licence badge with text
+- Replaced Bootstrap with a few lines of CSS
+- Added ../storage-shim.js so this game's saved data is kept apart from the other games on the site

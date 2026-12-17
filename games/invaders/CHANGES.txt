@@ -1,0 +1,8 @@
+This is a copy of an open-source game, changed for this website on 2026-12-17.
+Original: https://github.com/dwmkerr/spaceinvaders
+
+Changes:
+- Removed analytics / tracking code
+- Replaced the three sound effects with new ones made for this site
+- Renamed the page title
+- Added ../storage-shim.js so this game's saved data is kept apart from the other games on the site

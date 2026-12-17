@@ -1,0 +1,6 @@
+This is a copy of an open-source game, changed for this website on 2026-12-17.
+Original: https://github.com/jackrugile/radius-raid-js13k
+
+Changes:
+- none to the game code
+- Added ../storage-shim.js so this game's saved data is kept apart from the other games on the site

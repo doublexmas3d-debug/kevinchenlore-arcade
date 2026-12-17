@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play | Kevin Chen Lore Arcade</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="player">
+<header class="bar">
+  <a class="btn" href="./">All games</a>
+  <h1 id="name">Game not found</h1>
+  <p id="how">Go back and pick one from the list.</p>
+  <button id="again" type="button">Restart</button>
+  <button id="full" type="button">Full screen</button>
+</header>
+<script src="games.js"></script>
+<script>
+const $ = i => document.getElementById(i);
+const g = GAMES.find(x => x.id === new URLSearchParams(location.search).get('game'));
+if (g) {
+  document.title = g.name + ' | Kevin Chen Lore Arcade';
+  $('name').textContent = g.name;
+  $('how').textContent = g.how + '.' + (g.note ? ' ' + g.note + '.' : '');
+  const f = document.createElement('iframe');
+  f.title = g.name;
+  f.allow = 'fullscreen; autoplay; gamepad';
+  f.src = 'games/' + g.id + '/index.html';
+  // Give the game the keyboard straight away
+  const focus = () => { f.focus(); f.contentWindow.focus(); };
+  f.onload = focus;
+  document.body.append(f);
+  $('again').onclick = () => { f.src = 'games/' + g.id + '/index.html'; };
+  if (f.requestFullscreen) $('full').onclick = () => f.requestFullscreen().then(focus);
+  else $('full').hidden = true;
+} else {
+  $('again').hidden = $('full').hidden = true;
+}
+</script>
+</body>
+</html>

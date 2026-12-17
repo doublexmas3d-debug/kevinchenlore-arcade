@@ -1,0 +1,7 @@
+This is a copy of an open-source game, changed for this website on 2026-12-17.
+Original: https://github.com/kenrick95/c4
+
+Changes:
+- Runs from this site instead of the author's
+- Removed the online mode, which needs the author's server
+- Added ../storage-shim.js so this game's saved data is kept apart from the other games on the site

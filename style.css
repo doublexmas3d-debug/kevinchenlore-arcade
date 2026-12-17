@@ -1,0 +1,41 @@
+:root{--ink:#14213d;--sun:#ffc93c;--paper:#fff;--soft:#eef2f8;--line:#cfd8e6;--link:#1746a2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--soft)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.top{background:var(--sun);border-bottom:4px solid var(--ink)}
+.top .wrap{padding-top:30px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(2rem,6vw,3.4rem);line-height:1.02;letter-spacing:-.02em}
+.top p{margin:8px 0 0;font-size:1.1rem}
+.find{display:flex;gap:10px;flex-wrap:wrap}
+.find input{font:inherit;padding:11px 14px;border:3px solid var(--ink);border-radius:8px;background:#fff;width:min(260px,100%);color:inherit}
+button,.btn{font:inherit;font-weight:700;padding:8px 15px;border:3px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#fff1c2}
+.types{display:flex;flex-wrap:wrap;gap:8px;padding-top:22px}
+.types button{border-width:2px;padding:6px 13px;font-weight:600}
+.types button[aria-pressed=true]{background:var(--ink);color:#fff}
+.games{list-style:none;margin:0;padding:22px 0 50px;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.games a{display:block;height:100%;background:var(--paper);color:inherit;text-decoration:none;border:3px solid var(--ink);border-radius:12px;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.games a:hover,.games a:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.games svg{display:block;width:100%;aspect-ratio:8/5;border-bottom:3px solid var(--ink)}
+.games div{padding:12px 15px 15px}
+.games h2{margin:0;font-size:1.2rem}
+.games p{margin:3px 0 0;font-size:.95rem}
+.none{padding:30px 0 60px;font-size:1.1rem}
+footer{border-top:2px solid var(--line);padding:20px 0 36px;font-size:.92rem}
+
+/* The page a game is played on */
+.player{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#fff}
+.bar{background:var(--sun);border-bottom:3px solid var(--ink);padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.bar h1{font-size:1.25rem;letter-spacing:0}
+.bar p{margin:0;flex:1 1 220px;font-size:.95rem}
+.bar .btn,.bar button{padding:5px 12px;border-width:2px}
+.player iframe{flex:1;border:0;width:100%;min-height:0;background:#fff}
+
+/* Credits */
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{text-align:left;padding:9px 12px;border:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;margin:20px 0 50px}
+@media(prefers-reduced-motion:reduce){.games a{transition:none}}

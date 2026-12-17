@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credits | Kevin Chen Lore Arcade</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>Who made these games</h1><p>All credit goes to the original authors.</p></div>
+  <a class="btn" href="./">All games</a>
+</div></header>
+<main class="wrap">
+<p>Each game is open source and keeps its own licence. Most copies here have been changed slightly, mainly to remove tracking and make them work on this site. The changes are linked beside each game. This site isn't connected to or endorsed by the authors.</p>
+<div class="scroll"><table><thead><tr><th>Game</th><th>Made by</th><th>Licence</th><th>Original</th><th>Changes</th></tr></thead><tbody id="b"></tbody></table></div>
+<h2>Extra credits</h2>
+<ul>
+<li>Breakout sounds are from freesound.org, under a Creative Commons Attribution-NoDerivs licence. <a href="games/breakout/sound/license.txt">Details</a></li>
+<li>Bombergirl art is by Hyptosis and George, with an explosion sound by Adrian Gallant. Its soundtrack is CC BY-SA 4.0.</li>
+<li>Asteroids sounds are by THE_bizniss and smcameron on freesound.org.</li>
+<li>Mahjong tiles and backgrounds have their own authors. <a href="games/mahjong/assets/svg/README.md">Tiles</a>, <a href="games/mahjong/assets/img/README.md">backgrounds</a></li>
+<li>Core sound is by Luis Bergmann.</li>
+</ul>
+</main>
+<script src="games.js"></script>
+<script>
+// Games whose licence file isn't simply called LICENSE
+const LF = {'2048':'LICENSE.txt','hextris':'LICENSE.md','clumsy-bird':'LICENSE.md','a-dark-room':'LICENSE.md','underrun':'LICENSE.md','bomber':'LICENSE.txt','astray':'License.md','radius-raid':'LICENSE.md'};
+document.getElementById('b').innerHTML = GAMES.map(g => `<tr><td><a href="play.html?game=${g.id}">${g.name}</a></td><td>${g.by}</td><td><a href="games/${g.id}/${LF[g.id] || 'LICENSE'}">${g.lic}</a></td><td><a href="https://github.com/${g.repo}" rel="noopener">${g.repo}</a></td><td><a href="games/${g.id}/CHANGES.txt">View</a></td></tr>`).join('');
+</script>
+</body>
+</html>

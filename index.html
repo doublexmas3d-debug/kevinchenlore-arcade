@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kevin Chen Lore Arcade</title>
+<meta name="description" content="Free browser games to play straight away. No downloads, no adverts, no sign-up.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>Kevin Chen Lore Arcade</h1><p><span id="n">29</span> free games. Pick one and play.</p></div>
+  <div class="find"><input id="q" type="search" placeholder="Find a game" aria-label="Find a game"><button id="any" type="button">Pick for me</button></div>
+</div></header>
+<main class="wrap">
+  <div class="types" id="types" role="group" aria-label="Type of game"></div>
+  <ul class="games" id="games"></ul>
+  <p class="none" id="none" role="status" hidden>No games match that. Try another word or choose All.</p>
+</main>
+<footer><div class="wrap">These are open-source games by other people, shared under their own licences. <a href="credits.html">See who made them</a>.</div></footer>
+<script src="games.js"></script>
+<script>
+const $ = i => document.getElementById(i);
+let type = 'All';
+$('n').textContent = GAMES.length;
+$('games').innerHTML = GAMES.map(g => `<li><a href="play.html?game=${g.id}">${cover(g)}<div><h2>${g.name}</h2><p>${g.blurb}</p></div></a></li>`).join('');
+$('types').innerHTML = ['All', ...new Set(GAMES.map(g => g.type))].map(x => `<button type="button" aria-pressed="${x === 'All'}">${x}</button>`).join('');
+function show() {
+  const q = $('q').value.trim().toLowerCase();
+  let n = 0;
+  GAMES.forEach((g, i) => {
+    const ok = (type === 'All' || g.type === type) && (g.name + ' ' + g.blurb + ' ' + g.type).toLowerCase().includes(q);
+    $('games').children[i].hidden = !ok;
+    n += ok;
+  });
+  $('none').hidden = n > 0;
+}
+$('types').onclick = e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  type = e.target.textContent;
+  for (const b of $('types').children) b.setAttribute('aria-pressed', b === e.target);
+  show();
+};
+$('q').oninput = show;
+$('any').onclick = () => location.href = 'play.html?game=' + GAMES[Math.floor(Math.random() * GAMES.length)].id;
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+This is a copy of an open-source game, changed for this website on 2026-12-17.
+Original: https://github.com/codethejason/checkers
+
+Changes:
+- jQuery is served from this site instead of a CDN
+- Removed remote web font
+- Added ../storage-shim.js so this game's saved data is kept apart from the other games on the site
